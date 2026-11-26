@@ -31,11 +31,64 @@ Apply the migration files of the created app to the database
 Execute Django admin using localhost and create details for 10 entries
 
 ## PROGRAM
+```
+Admin.py
 
+from django.contrib import admin
+from .models import Car,CarAdmin
+
+admin.site.register(Car, CarAdmin)
+
+Models.py
+
+from django.db import models
+from django.contrib import admin
+
+
+class Car(models.Model):
+
+    car_id = models.CharField(
+        max_length=20,
+        primary_key=True,
+        help_text="Car ID"
+    )
+
+    brand = models.CharField(max_length=100)
+
+    model = models.CharField(max_length=100)
+
+    year = models.IntegerField()
+
+    price = models.IntegerField()
+
+    fuel_type = models.CharField(max_length=50)
+
+    quantity = models.IntegerField()
+
+    color = models.CharField(max_length=50)
+
+    def _str_(self):
+        return self.brand + " " + self.model
+
+
+class CarAdmin(admin.ModelAdmin):
+
+    list_display = (
+        'car_id',
+        'brand',
+        'model',
+        'year',
+        'price',
+        'fuel_type',
+        'quantity',
+        'color'
+    )
+```
 
 
 ## OUTPUT
 
+<img width="1309" height="458" alt="Screenshot (12)" src="https://github.com/user-attachments/assets/5ccbbfd8-4fb0-48a3-b041-544cc85b5e3e" />
 
 
 ## RESULT
